@@ -219,14 +219,6 @@ Both models use temperature settings:
 - Style analysis: 0.2 (low temperature for analytical tasks)
 - Content generation: 0.7 (higher temperature for creative tasks)
 
-## Security Notes
-
-⚠️ **Important**: The `app_claude.py` file currently contains a hardcoded API key for demonstration purposes. For production use:
-1. Remove the hardcoded key from line 17
-2. Use the `ANTHROPIC_API_KEY` environment variable instead
-3. Never commit API keys to version control
-4. Add `.env` to your `.gitignore` file
-
 ## Future Enhancements
 
 - Support for multiple style samples

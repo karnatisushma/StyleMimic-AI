@@ -14,7 +14,10 @@ CORS(app)  # Enable Cross-Origin Resource Sharing
 # Configure Anthropic API key
 # Make sure to have ANTHROPIC_API_KEY in your .env file
 try:
-    client = anthropic.Anthropic(api_key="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")
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    if not api_key:
+        raise ValueError("ANTHROPIC_API_KEY not found in environment variables")
+    client = anthropic.Anthropic(api_key=api_key)
 except Exception as e:
     print(f"Failed to initialize Anthropic client: {e}")
     client = None
